@@ -1,0 +1,38 @@
+@font-face {
+    font-family :"Chakra Petch";
+    src: url("../fonts/Chakra_Petch/ChakraPetch-Medium.ttf") format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Jetbrains Mono";
+    src: url("../fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf") format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Fonts */
+    --font-display: 'Chakra Petch', ui-sans-serif, sans-serif;
+    --mono-font: 'Jetbrains Mono', ui-monospace, monospace;
+
+    /* Colors */
+    --color-primary: oklch(78.45% 0.15902 68.479);
+    --color-primary-content: oklch(0% 0 0);
+    --color-base: oklch(18.184% 0.00884 264.351);
+    --color-base-content: oklch(92.455% 0.00952 93.608);
+    --color-error: #FE5956;
+    
+    --color-text: var(--color-base-content);
+    --color-bg: var(--color-base);    
+    --primary-1: var(--color-primary);
+
+    --color-text-mute: color-mix(in oklab, var(--color-text), transparent 80%);
+
+    --opacity-semimute: .8;
+    --opacity-mute: .6;
+    --opacity-divider: .2;
+}

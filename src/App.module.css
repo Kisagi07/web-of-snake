@@ -1,0 +1,61 @@
+main {
+    padding: 2rem;
+}
+
+.slash {
+     color: var(--primary-1);
+}
+
+.title {
+    font-size: 1.75rem;
+    font-family: var(--font-display);
+}
+
+.subTitle {
+    font-size: 12px;
+    opacity: var(--opacity-mute);
+    letter-spacing: 0.88px;
+    font-family: var(--mono-font);
+    margin-top: 0.5rem;
+}
+
+.releaseInfo {
+    font-family: var(--mono-font);
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: var(--opacity-semimute);
+    font-weight: 500;
+}
+
+.releaseInfo > span {
+    opacity: var(--opacity-mute);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;;
+}
+
+.divider {
+    opacity: var(--opacity-divider);
+    border-width: 0 0 1px 0;
+    margin: 1rem 0;
+}
+
+.section {
+    margin-top: 2rem;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+}
+
+.variants {
+    opacity: 30%;
+    font-size: 14px;
+    flex-shrink: 0;
+    font-weight: 400;
+}
