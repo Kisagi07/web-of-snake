@@ -53,6 +53,10 @@ main {
     font-family: var(--font-display);
 }
 
+.titleText {
+    flex-shrink: 0;
+}
+
 .variants {
     opacity: 30%;
     font-size: 14px;

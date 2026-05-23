@@ -1,8 +1,9 @@
-import { children, JSXElement, mergeProps, ParentComponent, Show, ValidComponent } from "solid-js";
+import type { JSXElement, ParentComponent } from "solid-js";
+import { children, mergeProps, Show } from "solid-js";
 
 import styles from "./Button.module.css"
 
-export interface ButtonProps<T extends ValidComponent = 'button'> {
+export interface ButtonProps {
     variant?: 'secondary' | "default" | 'ghost' | 'error';
     disabled?: boolean;
     hideSecondDecoration?: boolean;
@@ -24,7 +25,7 @@ export const Button: ParentComponent<ButtonProps> = (props) => {
     const showSecondDecoration = () => !merged.disabled && merged.variant !== 'ghost'
 
     return (
-        <button disabled={merged.disabled} class={cls()}>
+        <button type="button" disabled={merged.disabled} class={cls()}>
             <span class={`${styles.buttonDecoration} ${styles.diamond}`}>{iconResolved()}</span> 
             {" "}{resolved()}{" "}
             <Show when={showSecondDecoration() && !merged.hideSecondDecoration}>
