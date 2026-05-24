@@ -12,9 +12,9 @@
 	background: repeating-linear-gradient(
 		45deg,
 		transparent,
-		transparent 10px,
-		color-mix(in oklch,var(--color-base-content) 10%, transparent) 10px,
-		color-mix(in oklch,var(--color-base-content) 10%, transparent) 11px /* stripe thickness */
+		transparent 6px,
+		color-mix(in oklch,var(--color-base-content) 5%, transparent) 6px,
+		color-mix(in oklch,var(--color-base-content) 5%, transparent) 7px /* stripe thickness */
 	), color-mix(in oklch, var(--color-base), cyan 7%);
     border-radius: 6px;
     overflow: hidden;
@@ -64,7 +64,7 @@
 }
 
 .id {
-	display: var(--id-display);
+	display: var(--id-display, block);
 	position: absolute;
 	justify-content: var(--id-justify-content, initial);
 	width: var(--id-width, initial);
@@ -79,7 +79,7 @@
 }
 
 .bottomLeftText {
-    display: var(--id-display);
+    display: var(--id-display, block);
     position: absolute;
     bottom: var(--bottom-left-text-bottom, 0.5rem);
     left: var(--bottom-left-text-left, 0.5rem);
@@ -102,7 +102,7 @@
 .readout {
     --border-display: block;
     --id-top: 0.5rem;
-    --id-padding: 0 0.5rem;;
+    --id-padding: 0 0.5rem;
     --id-background: transparent;
     --id-label-color: color-mix(in oklch,var(--color-accent) 85%, white);
     --id-display: flex;

@@ -3,70 +3,69 @@ import { mergeProps, Show, splitProps } from "solid-js";
 
 import styles from "./ImageDecoration.module.css";
 
-type CharSet = "alpha" | "numeric" | "mix";
-
 const ALPHA = "abcdefghijklmnopqrstuvwxyz";
 const NUMERIC = "0123456789";
-const CHARSET: Record<CharSet, string> = {
-	alpha: ALPHA,
-	numeric: NUMERIC,
-	mix: ALPHA + NUMERIC,
-};
-
-const randomString = (length: number, charset: CharSet = "mix"): string => {
-	const chars = CHARSET[charset];
-	return crypto
-		.getRandomValues(new Uint8Array(length))
-		.reduce((acc, n) => acc + chars[n % chars.length], "");
-};
 
 export interface ImageDecorationProps extends ComponentProps<"img"> {
-    variant?: "bracket" | "readout"
+	variant?: "bracket" | "readout";
 }
 
 export const ImageDecoration = (props: ImageDecorationProps) => {
-    const merged = mergeProps({variant: 'bracket'}, props)
-	const [local, rest] = splitProps(merged, ["width", "height", "style"]);
+	const merged = mergeProps({ variant: "bracket" as const }, props);
+	const [local, rest] = splitProps(merged, ["width", "height", "variant"]);
 
-    const cls = () => [styles.container, rest.variant === 'readout' ? styles.readout : ''].join(' ')
+	const buf = crypto.getRandomValues(new Uint8Array(21));
+	const r = (offset: number, len: number, chars: string) =>
+		Array.from({ length: len }, (_, i) => chars[buf[offset + i] % chars.length]).join("");
+
+	const feedNum  = r(0,  2, NUMERIC);
+	const idNum    = r(2,  5, NUMERIC);
+	const blAlpha1 = r(7,  3, ALPHA);
+	const blAlpha2 = r(10, 2, ALPHA);
+	const blNum    = r(12, 2, NUMERIC);
+	const brAlpha  = r(14, 3, ALPHA);
+	const brNum    = r(17, 4, NUMERIC);
+
+	const isReadout = () => local.variant === "readout";
 
 	return (
 		<div
-			class={cls()}
+			class={isReadout() ? `${styles.container} ${styles.readout}` : styles.container}
 			style={{
 				"--width": `${local.width}px`,
 				"--height": `${local.height}px`,
 				"--aspect-ratio": `${local.width}/${local.height}`,
 			}}
 		>
-			<span class={styles.topRightCorner}></span>
+			<span class={styles.topRightCorner} />
 			<span class={styles.id}>
-				<Show when={merged.variant === "readout"}>
-					<span>FEED · {randomString(2, 'numeric')}</span>
+				<Show when={isReadout()}>
+					<span>FEED · {feedNum}</span>
 				</Show>
 				<span>
-                    <span class={styles.idLabel}>
-                        {merged.variant === "readout" ? "STABLE" : "ID"}
-                    </span>
-                    {merged.variant === "readout" ? " · " : "·"}
-                    {randomString(5, "numeric")}
-                </span>
+					<span class={styles.idLabel}>{isReadout() ? "STABLE" : "ID"}</span>
+					{isReadout() ? " · " : "·"}
+					{idNum}
+				</span>
 			</span>
 			<span class={styles.bottomLeftText}>
 				<span>
-					<span class={styles.alpha}>{randomString(3, "alpha")}</span>{" "}
-					{randomString(2, "alpha")}-{randomString(2, "numeric")}
+					<span class={styles.alpha}>{blAlpha1}</span>{" "}
+					{blAlpha2}-{blNum}
 				</span>{" "}
-				<Show when={merged.variant === 'bracket'}>&middot;{" "}</Show>
-				<Show when={merged.variant === 'bracket'} fallback={<span class={styles.linkOK}>LINK OK</span>}>
-				<span class={styles.bottomRight}>
-					<span class={styles.alpha}>{randomString(3, "alpha")}</span>{" "}
-					{randomString(4, "numeric")}
-				</span>
+				<Show
+					when={!isReadout()}
+					fallback={<span class={styles.linkOK}>LINK OK</span>}
+				>
+					&middot;{" "}
+					<span class={styles.bottomRight}>
+						<span class={styles.alpha}>{brAlpha}</span>{" "}
+						{brNum}
+					</span>
 				</Show>
 			</span>
-			<span class={styles.borderTop}></span>
-			<span class={styles.loading}>| Loading [{merged.alt ?? 'Image'}] |</span>
+			<span class={styles.borderTop} />
+			<span class={styles.loading}>| Loading [{rest.alt ?? "Image"}] |</span>
 			<img
 				loading="lazy"
 				{...rest}
@@ -74,7 +73,7 @@ export const ImageDecoration = (props: ImageDecorationProps) => {
 				height={local.height}
 				alt={rest.alt ?? ""}
 			/>
-			<span class={styles.borderBottom}></span>
+			<span class={styles.borderBottom} />
 		</div>
 	);
 };
