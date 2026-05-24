@@ -12,7 +12,8 @@ const App: Component = () => {
 				<header class={styles.header}>
 					<div>
 						<h1 class={styles.title}>
-							SINFORGE <span class={styles.slash}>{"//"}</span> COMPONENT PRODUCTION
+							SINFORGE <span class={styles.slash}>{"//"}</span> COMPONENT
+							PRODUCTION
 						</h1>
 						<p class={styles.subTitle}>v0.2 · SEVEN PRIMITIES · DARK SURFACE</p>
 					</div>
@@ -76,7 +77,7 @@ const App: Component = () => {
 										stroke-linejoin="round"
 										class="lucide lucide-badge-check-icon lucide-badge-check"
 									>
-                    <title>Check Badge</title>
+										<title>Check Badge</title>
 										<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
 										<path d="m9 12 2 2 4-4" />
 									</svg>
@@ -93,9 +94,17 @@ const App: Component = () => {
 						<Divider />
 						<p class={styles.variants}>bracket / readout</p>
 					</h2>
-					<Example>
+					<Example column={2}>
 						<Example.Item id="02.A" variant="FRAME - BRACKET">
 							<ImageDecoration
+								src="https://picsum.photos/1280/960"
+								width={1280}
+								height={960}
+							/>
+						</Example.Item>
+						<Example.Item id="02.B" variant="FRAME - READOUT">
+							<ImageDecoration
+								variant='readout'
 								src="https://picsum.photos/1280/960"
 								width={1280}
 								height={960}

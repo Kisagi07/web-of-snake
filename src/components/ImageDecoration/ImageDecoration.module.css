@@ -1,9 +1,23 @@
 .container {
-    position: relative;
-    max-width: var(--width);
-    max-height: var(--height);
-    width: 100%;
-    aspect-ratio: var(--aspect-ratio);
+	--border-display: none;
+	--id-top: 1rem;
+	--id-padding: 0.5rem;
+	--id-background: color-mix(in oklab, var(--color-base), transparent 40%);
+
+	position: relative;
+	max-width: var(--width);
+	max-height: var(--height);
+	width: 100%;
+	aspect-ratio: var(--aspect-ratio);
+	background: repeating-linear-gradient(
+		45deg,
+		transparent,
+		transparent 10px,
+		color-mix(in oklch,var(--color-base-content) 10%, transparent) 10px,
+		color-mix(in oklch,var(--color-base-content) 10%, transparent) 11px /* stripe thickness */
+	), color-mix(in oklch, var(--color-base), cyan 7%);
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .container img {
@@ -11,6 +25,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    position: relative;
 }
 
 .container::after {
@@ -49,26 +64,79 @@
 }
 
 .id {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 10px;
-    text-transform: uppercase;
-    background: color-mix(in oklab, var(--color-base), transparent 40%);
-    padding: 0.5rem;
-    background-blend-mode: multiply;
+	display: var(--id-display);
+	position: absolute;
+	justify-content: var(--id-justify-content, initial);
+	width: var(--id-width, initial);
+	top: var(--id-top);
+	right: var(--id-right, 1rem);
+	font-size: 10px;
+	text-transform: uppercase;
+	background: var(--id-background);
+	padding: var(--id-padding);
+	background-blend-mode: multiply;
+    z-index: 10;
 }
 
 .bottomLeftText {
+    display: var(--id-display);
     position: absolute;
-    bottom: 0.5rem;
-    left: 0.5rem;
+    bottom: var(--bottom-left-text-bottom, 0.5rem);
+    left: var(--bottom-left-text-left, 0.5rem);
     font-size: 10px;
     text-transform: uppercase;
-    background: color-mix(in oklab, var(--color-base), transparent 40%);
-    padding: 0.5rem;
+    background: var(--id-background);
+    padding: var(--id-padding);
     background-blend-mode: multiply;
+    width: var(--id-width, initial);
+    justify-content: var(--id-justify-content, initial);
+    z-index: 10;
 }
 .alpha {
-    color: var(--color-primary);
+    color: var(--alpha-color,var(--color-primary));
+}
+.readout::after, .readout::before, .readout .topRightCorner {
+    display: none;
+}
+
+.readout {
+    --border-display: block;
+    --id-top: 0.5rem;
+    --id-padding: 0 0.5rem;;
+    --id-background: transparent;
+    --id-label-color: color-mix(in oklch,var(--color-accent) 85%, white);
+    --id-display: flex;
+    --id-justify-content: space-between;
+    --id-width: 100%;
+    --id-right: 0;
+    --bottom-left-text-bottom: 0.25rem;
+    --bottom-left-text-left: 0;
+    --alpha-color: var(--color-base-content);
+    --link-ok-color: color-mix(in oklch,var(--color-accent) 85%, white);
+
+    padding: 2rem 0;
+}
+
+.linkOK {
+    color: var(--link-ok-color, inherit);
+}
+
+.borderTop, .borderBottom {
+    display: var(--border-display);
+    height: 2px;
+    width: 100%;    
+    background: linear-gradient(90deg, transparent 0%, color-mix(in oklab,var(--color-base-content), transparent 50%) 50%, transparent 100%);    
+}
+
+.idLabel {
+    color: var(--id-label-color);
+}
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 14px;
+    color: color-mix(in oklch, var(--color-base-content), transparent 60%);
+    transform: translate(-50%, -50%);
 }

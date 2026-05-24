@@ -1,7 +1,7 @@
 
 .examples {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--column, 3), 1fr);
     margin-top: 2rem;
     gap: 2rem;
 }

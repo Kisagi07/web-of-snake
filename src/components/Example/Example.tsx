@@ -1,9 +1,16 @@
-import type { ParentComponent } from "solid-js"
+import { mergeProps, type ParentComponent } from "solid-js"
 import styles from "./Example.module.css"
 
-const ExampleBase: ParentComponent = (props) => {
+export interface ExampleBaseProps {
+    column?: number
+}
+
+const ExampleBase: ParentComponent<ExampleBaseProps> = (props) => {
+    const merged = mergeProps({column: 3}, props)
     return (
-        <div class={styles.examples}>
+        <div class={styles.examples} style={{
+            "--column": `${merged.column}`
+        }}>
             {props.children}
         </div>
     )
