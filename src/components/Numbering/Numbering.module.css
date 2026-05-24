@@ -1,14 +1,68 @@
 .numbering {
-    background: color-mix(in oklab, var(--primary-1), transparent 80%);
-    color: var(--primary-1);
-    font-size: 12px;
-    font-family: var(--mono-font);
-    padding: 0.25rem 0.75rem;
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        calc(100% - 8px) 100%,
-        0 100%,
-        8px 0
-    )
+	--nb-tag-background: color-mix(
+		in oklab,
+		var(--color-base-content),
+		transparent 90%
+	);
+	--nb-status-background: transparent;
+	--nb-solid-background: var(--color-base-content);
+	--nb-tag-color: var(--color-base-content);
+	--nb-status-color: var(--color-base-content);
+	--nb-solid-color: var(--color-base);
+
+	--nb-background: var(--nb-tag-background);
+	--nb-color: var(--nb-tag-color);
+
+	background: var(--nb-background);
+	color: var(--nb-color);
+	font-size: 12px;
+	font-family: var(--mono-font);
+	padding: 0.25rem 0.75rem;
+	clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%, 8px 0);
+}
+
+.solid {
+	--nb-background: var(--nb-solid-background);
+	--nb-color: var(--nb-solid-color);
+}
+
+.status {
+	--nb-background: var(--nb-status-background);
+	--nb-border: var(--color-base-content);
+	--nb-color: var(--nb-status-color);
+
+	border: 1px solid var(--nb-border);
+}
+
+.success {
+	--nb-color-ref: var(--color-success);
+}
+.error {
+	--nb-color-ref: var(--color-error);
+}
+.info {
+	--nb-color-ref: var(--color-accent);
+}
+.primary {
+	--nb-color-ref: var(--color-primary);
+}
+
+.success,
+.error,
+.info,
+.primary {
+	--nb-border: var(--nb-color-ref);
+	--nb-status-color: var(--nb-color-ref);
+	--nb-status-background: color-mix(
+		in oklch,
+		var(--nb-color-ref) 10%,
+		transparent
+	);
+	--nb-solid-background: var(--nb-color-ref);
+	--nb-tag-background: color-mix(
+		in oklch,
+		var(--nb-color-ref),
+		transparent 90%
+	);
+	--nb-tag-color: var(--nb-color-ref);
 }

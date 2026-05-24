@@ -26,6 +26,7 @@
     --color-base-content: oklch(92.455% 0.00952 93.608);
     --color-error: #FE5956;
     --color-accent: #66d9e8;
+    --color-success: #46A758;
     
     --color-text: var(--color-base-content);
     --color-bg: var(--color-base);    

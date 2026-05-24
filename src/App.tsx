@@ -104,11 +104,73 @@ const App: Component = () => {
 						</Example.Item>
 						<Example.Item id="02.B" variant="FRAME - READOUT">
 							<ImageDecoration
-								variant='readout'
+								variant="readout"
 								src="https://picsum.photos/1280/960"
 								width={1280}
 								height={960}
 							/>
+						</Example.Item>
+					</Example>
+				</section>
+
+				<section class={styles.section}>
+					<h2 class={styles.sectionTitle}>
+						<Numbering>03</Numbering>{" "}
+						<span class={styles.titleText}>BADGE </span> <Divider />
+						<p class={styles.variants}>status / tag</p>
+					</h2>
+
+					<Example column={2}>
+						<Example.Item id="04.A" variant="STATUS">
+							<Numbering variant="status" showDiamond color="neutral">
+								NEUTRAL
+							</Numbering>
+							<Numbering variant="status" showDiamond color="success">
+								SUCCESS
+							</Numbering>
+							<Numbering variant="status" showDiamond color="error">
+								OFFLINE
+							</Numbering>
+							<Numbering variant="status" showDiamond color="primary">
+								STANDBY
+							</Numbering>
+							<Numbering variant="status" showDiamond color="info">
+								SYNCING
+							</Numbering>
+						</Example.Item>
+						<Example.Item id="04.B" variant="SOLID">
+							<Numbering variant="solid" showDiamond color="neutral">
+								NEUTRAL
+							</Numbering>
+							<Numbering variant="solid" showDiamond color="success">
+								SUCCESS
+							</Numbering>
+							<Numbering variant="solid" showDiamond color="error">
+								OFFLINE
+							</Numbering>
+							<Numbering variant="solid" showDiamond color="primary">
+								STANDBY
+							</Numbering>
+							<Numbering variant="solid" showDiamond color="info">
+								SYNCING
+							</Numbering>
+						</Example.Item>
+						<Example.Item id="04.C" variant="TAG">
+							<Numbering showDiamond color="neutral">
+								NEUTRAL
+							</Numbering>
+							<Numbering showDiamond color="success">
+								SUCCESS
+							</Numbering>
+							<Numbering showDiamond color="error">
+								OFFLINE
+							</Numbering>
+							<Numbering showDiamond color="primary">
+								STANDBY
+							</Numbering>
+							<Numbering showDiamond color="info">
+								SYNCING
+							</Numbering>
 						</Example.Item>
 					</Example>
 				</section>
